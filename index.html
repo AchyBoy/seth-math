@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Flash Cards</title>
 <meta name="description" content="Flash cards for spelling, times tables, scriptures and more. Outrun the cat, one round at a time.">
-<meta name="x-cards-version" content="5.95">
+<meta name="x-cards-version" content="5.96">
 <meta name="theme-color" content="#f7f4ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3386,6 +3386,59 @@
       compounds: [
         ['water','fall'], ['grand','parents'], ['zoo','keeper'], ['wild','life']
       ]
+    },
+    {
+      id: 15, who: 'Seth', unit: 14,
+      /* ⚠️ id 15, not 14: 14 is unit 12. Typed off the book photos 11-06. List 13 never
+         went on. Andrew sent his marked trial paper 12-07 for the real test the next
+         morning, Tuesday 12-08, see TEST_MOVED. */
+      rule: 'Use ch after a consonant or a two vowel combination. Use tch after a short vowel. '
+          + 'The letters ph make the f sound anywhere in a word.',
+      words: [
+        ['pitcher',      'The pitcher threw the ball to home plate.'],
+        ['switch',       'Flip the switch to turn on the light.'],
+        ['catcher',      'The catcher caught every pitch.'],
+        ['kitchen',      'Mom is cooking supper in the kitchen.'],
+        ['stretching',   'He is stretching before the race.'],
+        ['speech',       'The pastor gave a short speech.'],
+        ['beach',        'We built a sand castle at the beach.'],
+        ['branch',       'A bird sat on the branch of the tree.'],
+        ['torch',        'He carried a torch into the dark cave.'],
+        ['French',       'She can speak a little French.'],
+        ['arch',         'We walked under the stone arch.'],
+        ['touch',        'Do not touch the hot stove.'],
+        ['nephew',       'My nephew is my brother’s son.'],
+        ['prophet',      'Elijah was a prophet of God.'],
+        ['orphan',       'The orphan found a loving home.'],
+        ['trophy',       'Our team won a big gold trophy.'],
+        ['dolphin',      'A dolphin jumped out of the water.'],
+        ['graph',        'We made a graph of our test scores.'],
+        ['photographer', 'The photographer took our family picture.'],
+        ['gopher',       'A gopher dug a hole in the yard.']
+      ],
+      vocab: [
+        ['autograph', 'a signature'],
+        ['purchase',  'to buy something'],
+        ['drench',    'to soak']
+      ],
+      /* Off his trial paper 12-07, in red: streach for stretching, a small f on French,
+         prafet, orphen, trophey, signaiture in autograph's meaning, and purches plus
+         sonething in purchase's. Each is written three times. */
+      marked: ['stretching', 'French', 'prophet', 'orphan', 'trophy', 'autograph', 'purchase'],
+      /* Every fault on that paper is a letter he did not hear: the t in tch, the ph,
+         the a in orphan, the quiet e that is not in trophy. So each one names it. */
+      watch: [
+        ['stretching',   'stretch-ing, short e so it is tch, then ing'],
+        ['French',       'a capital F, it is the name of a language'],
+        ['prophet',      'proph-et, ph says f, and it ends in et'],
+        ['orphan',       'or-phan, ph says f, and it ends in an, not en'],
+        ['trophy',       'tro-phy, ph says f, and it ends in just y, no e'],
+        ['photographer', 'pho-tog-ra-pher, ph at the start and ph near the end'],
+        ['nephew',       'neph-ew, ph says f, and it ends in ew'],
+        ['autograph',    'au-to-graph, and its meaning: a sig-na-ture'],
+        ['purchase',     'pur-chase, ends in ase, and its meaning: to buy some-thing, with an m'],
+        ['touch',        't-o-u-c-h, ou makes a two vowel team, so just ch']
+      ]
     }
   ];
 
@@ -6126,6 +6179,16 @@
   var FAM_GENERAL = ['dblle','ible','omni','terr','un','ie','barei','aimid','ayend',
                      'oimid','oyend','le','ves','ve','dge','ge','dbl','cmp','ysadd','ies','chk','chch'];
   var FAMILIES = [
+    /* List 14's three piles. ph first: graph and gopher have no ch at all. */
+    { id: 'ph14', beats: ['dbl', 'le'], label: 'ph says f',
+      band: 'Every one of these has ph, and the ph says f.',
+      test: function(lw){ return /^(nephew|prophet|orphan|trophy|dolphin|graph|photographer|gopher)$/.test(lw); } },
+    { id: 'tch14', beats: ['dbl'], label: 'tch after a short vowel',
+      band: 'Every one of these has a short vowel and then tch.',
+      test: function(lw){ return /^(pitcher|switch|catcher|kitchen|stretching)$/.test(lw); } },
+    { id: 'ch14', beats: ['dbl'], label: 'ch after a consonant or two vowels',
+      band: 'Every one of these has a consonant or two vowels and then just ch.',
+      test: function(lw){ return /^(speech|beach|branch|torch|french|arch|touch)$/.test(lw); } },
     /* List 12's three silent starts. They beat the doubling: wrapper, written and
        knotted each carry a doubled letter too. */
     { id: 'swr', beats: ['dbl', 'le'], label: 'starts with wr, quiet w',
@@ -15367,7 +15430,8 @@
      11-05 is the real test on list 9, with no trial before it: he was sick and
      the schedule changed, so the skip-it-if-you-made-100 note must not show.
      11-09, a Monday, is the real test on list 10, no trial either: he is catching up. */
-  var TEST_MOVED = { '2026-11-05': 'real', '2026-11-09': 'real' };
+  var TEST_MOVED = { '2026-11-05': 'real', '2026-11-09': 'real', '2026-12-08': 'real' };
+  /* 12-08, a Tuesday, is the real test on list 14: Andrew sent the marked trial 12-07. */
   /* ⭐ AND COPY IT, NOT SAY IT, FOR NOW (Andrew, 2 September: "for his test we
      just do the copy, not the speak it for now"). Both ways in read this, the
      arming and the green button, and so does the note that describes them, so
